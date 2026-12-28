@@ -10,6 +10,11 @@
       "repo": "bricks-ui",
       "url": "https://github.com/brickbay/bricks-ui",
       "ref": "main"
+    },
+    {
+      "repo": "bricks-js",
+      "url": "https://github.com/brickbay/bricks-js",
+      "ref": "main"
     }
   ],
   "bricks": [
@@ -35,11 +40,216 @@
       "module": "github.com/brickbay/bricks-go",
       "package": "github.com/brickbay/bricks-go/pkg/cli",
       "spec": "1.x",
-      "when_to_use": "Command-line apps that need typed flags, set versus unset tracking for config precedence, deterministic usage text, and standard exit codes.",
+      "when_to_use": "Command-line apps that need typed flags, subcommands, set versus unset tracking for config precedence, deterministic usage text, and standard exit codes.",
       "failure_modes": [
-        "usage errors (unknown flag, missing value, invalid value, missing required flag, validation failure) print the error and synopsis and exit with the usage code",
+        "usage errors (unknown flag, missing value, invalid value, missing required flag, validation failure, unknown command, missing command) print the error and the failing node's synopsis and exit with the usage code",
         "runtime errors from the app handler print the error and exit with the error code",
-        "invalid app wiring (including a mismatched or rejecting validator default) is reported before parsing and exits with the error code"
+        "invalid app wiring anywhere in the command tree (including a mismatched or rejecting validator default) is reported with the command path before parsing and exits with the error code"
+      ]
+    },
+    {
+      "id": "bricks-js/dom",
+      "repo": "bricks-js",
+      "path": "packages/dom",
+      "manifest": "packages/dom/brick.json",
+      "readme": "packages/dom/README.md",
+      "name": "dom",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-dom",
+      "package": "@brickbay/bricks-js-dom",
+      "spec": "1.x",
+      "when_to_use": "Browser scripts that need tiny query, event subscription, element creation, text, and class helpers with injectable document/root.",
+      "failure_modes": [
+        "empty or non-string selectors, tags, event types, class names, or invalid listeners throw TypeError",
+        "missing document or root throws Error; invalid attrs or children throw TypeError",
+        "DOM exceptions from invalid selectors or class tokens propagate"
+      ]
+    },
+    {
+      "id": "bricks-js/event-emitter",
+      "repo": "bricks-js",
+      "path": "packages/event-emitter",
+      "manifest": "packages/event-emitter/brick.json",
+      "readme": "packages/event-emitter/README.md",
+      "name": "event-emitter",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-event-emitter",
+      "package": "@brickbay/bricks-js-event-emitter",
+      "spec": "1.x",
+      "when_to_use": "Browser modules that need a small typed event emitter with on, once, off, emit, and snapshot-safe dispatch.",
+      "failure_modes": [
+        "invalid event names or non-function listeners throw TypeError",
+        "listener exceptions propagate to the emit caller, with once listeners already removed"
+      ]
+    },
+    {
+      "id": "bricks-js/fetch",
+      "repo": "bricks-js",
+      "path": "packages/fetch",
+      "manifest": "packages/fetch/brick.json",
+      "readme": "packages/fetch/README.md",
+      "name": "fetch",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": false,
+        "network": true,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-fetch",
+      "package": "@brickbay/bricks-js-fetch",
+      "spec": "1.x",
+      "when_to_use": "Browser code that calls JSON APIs and needs baseUrl/query composition, JSON bodies, timeouts, and bounded retries.",
+      "failure_modes": [
+        "non-ok responses reject with HttpError carrying the status and parsed body",
+        "timeouts reject with a TimeoutError and aborted requests reject with an AbortError",
+        "invalid path, headers, body, timeout, or retry options reject with TypeError or RangeError",
+        "malformed JSON success bodies reject with SyntaxError; missing fetch implementation throws Error"
+      ]
+    },
+    {
+      "id": "bricks-js/hash-router",
+      "repo": "bricks-js",
+      "path": "packages/hash-router",
+      "manifest": "packages/hash-router/brick.json",
+      "readme": "packages/hash-router/README.md",
+      "name": "hash-router",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-hash-router",
+      "package": "@brickbay/bricks-js-hash-router",
+      "spec": "1.x",
+      "when_to_use": "Single-page browser apps that need dependency-free hash routing with parameter, wildcard, and query parsing.",
+      "failure_modes": [
+        "non-string hash, path, pattern, or listener throws TypeError",
+        "malformed patterns (bad parameter, duplicate parameter, non-final wildcard) throw SyntaxError",
+        "missing window throws Error; a window missing HashWindow members throws TypeError",
+        "subscriber exceptions propagate out of notification"
+      ]
+    },
+    {
+      "id": "bricks-js/pwa",
+      "repo": "bricks-js",
+      "path": "packages/pwa",
+      "manifest": "packages/pwa/brick.json",
+      "readme": "packages/pwa/README.md",
+      "name": "pwa",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": false,
+        "network": true,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-pwa",
+      "package": "@brickbay/bricks-js-pwa",
+      "spec": "1.x",
+      "when_to_use": "Installable web apps that need service worker registration, deferred install prompts, and standalone display detection.",
+      "failure_modes": [
+        "invalid service worker URL or registration options reject with TypeError or RangeError",
+        "createInstallPrompt without a usable window throws Error or TypeError",
+        "prompt() resolves to unavailable when no prompt was captured; prompt rejections propagate"
+      ]
+    },
+    {
+      "id": "bricks-js/storage",
+      "repo": "bricks-js",
+      "path": "packages/storage",
+      "manifest": "packages/storage/brick.json",
+      "readme": "packages/storage/README.md",
+      "name": "storage",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": true,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-storage",
+      "package": "@brickbay/bricks-js-storage",
+      "spec": "1.x",
+      "when_to_use": "Browser code that stores JSON values in namespaced Web Storage with safe fallbacks and memory fallback when storage is unavailable.",
+      "failure_modes": [
+        "invalid namespace, key, or storage backend throws TypeError",
+        "non-JSON-serializable values and undefined throw TypeError",
+        "missing Web Storage throws Error when fallbackToMemory is false",
+        "backend write errors propagate; unreadable or corrupt entries resolve to the fallback"
+      ]
+    },
+    {
+      "id": "bricks-js/validation",
+      "repo": "bricks-js",
+      "path": "packages/validation",
+      "manifest": "packages/validation/brick.json",
+      "readme": "packages/validation/README.md",
+      "name": "validation",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-validation",
+      "package": "@brickbay/bricks-js-validation",
+      "spec": "1.x",
+      "when_to_use": "Browser forms that need reusable validation rules and field-level error messages without a form library.",
+      "failure_modes": [
+        "invalid rule configuration throws TypeError or RangeError at construction",
+        "non-array rules, non-function rules, or rules returning non-string errors throw TypeError",
+        "fields or values that are not plain record objects throw TypeError"
       ]
     },
     {

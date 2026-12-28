@@ -9,6 +9,11 @@
       "name": "bricks-ui",
       "url": "https://github.com/brickbay/bricks-ui",
       "ref": "main"
+    },
+    {
+      "name": "bricks-js",
+      "url": "https://github.com/brickbay/bricks-js",
+      "ref": "main"
     }
   ]
 }

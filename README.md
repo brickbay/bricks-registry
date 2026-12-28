@@ -40,7 +40,7 @@ Generation scans each source repo for `brick.json` files (skipping `.git`, `node
 
 ## How CI works
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) checks out this repo plus `bricks-spec`, `bricks-go`, and `bricks-ui` at `main` as sibling directories, runs the tests, and fails if `catalog.json` differs from a fresh generation. A weekly schedule catches upstream brick changes that were not yet cataloged.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) checks out this repo plus `bricks-spec`, `bricks-go`, `bricks-ui`, and `bricks-js` at `main` as sibling directories, runs the tests, and fails if `catalog.json` differs from a fresh generation. A weekly schedule catches upstream brick changes that were not yet cataloged.
 
 ## Adding a source repo
 
