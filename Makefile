@@ -1,6 +1,7 @@
 GO ?= go
+PORT ?= 8080
 
-.PHONY: all generate generate-remote catalog-check test vet fmt fmt-check check
+.PHONY: all generate generate-remote catalog-check site-build site-serve test vet fmt fmt-check check
 
 all: check
 
@@ -12,6 +13,12 @@ generate-remote:
 
 catalog-check:
 	$(GO) run ./cmd/generate --check
+
+site-build:
+	$(GO) run ./cmd/site
+
+site-serve: site-build
+	python3 -m http.server $(PORT) --directory _site
 
 test:
 	$(GO) test -race ./...

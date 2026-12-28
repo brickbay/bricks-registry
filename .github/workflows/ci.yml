@@ -33,14 +33,19 @@ jobs:
           path: bricks-go
       - uses: actions/checkout@v4
         with:
-          repository: brickbay/bricks-ui
+          repository: brickbay/bricks-html
           ref: main
-          path: bricks-ui
+          path: bricks-html
       - uses: actions/checkout@v4
         with:
           repository: brickbay/bricks-js
           ref: main
           path: bricks-js
+      - uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-react
+          ref: main
+          path: bricks-react
       - uses: actions/setup-go@v5
         with:
           go-version-file: bricks-registry/go.mod

@@ -7,13 +7,18 @@
       "ref": "main"
     },
     {
-      "repo": "bricks-ui",
-      "url": "https://github.com/brickbay/bricks-ui",
+      "repo": "bricks-html",
+      "url": "https://github.com/brickbay/bricks-html",
       "ref": "main"
     },
     {
       "repo": "bricks-js",
       "url": "https://github.com/brickbay/bricks-js",
+      "ref": "main"
+    },
+    {
+      "repo": "bricks-react",
+      "url": "https://github.com/brickbay/bricks-react",
       "ref": "main"
     }
   ],
@@ -45,6 +50,1130 @@
         "usage errors (unknown flag, missing value, invalid value, missing required flag, validation failure, unknown command, missing command) print the error and the failing node's synopsis and exit with the usage code",
         "runtime errors from the app handler print the error and exit with the error code",
         "invalid app wiring anywhere in the command tree (including a mismatched or rejecting validator default) is reported with the command path before parsing and exits with the error code"
+      ]
+    },
+    {
+      "id": "bricks-go/config",
+      "repo": "bricks-go",
+      "path": "pkg/config",
+      "manifest": "pkg/config/brick.json",
+      "readme": "pkg/config/README.md",
+      "name": "config",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/config",
+      "spec": "1.x",
+      "when_to_use": "Apps that merge flags, environment variables, config files, and defaults with deterministic precedence, need to know which layer supplied a value, and want typed accessors without a config framework.",
+      "failure_modes": [
+        "missing keys return an error wrapping ErrMissing, with message config: missing key \"\u003ckey\u003e\"",
+        "invalid typed values return an error naming the key and raw value, such as config: key \"port\": invalid int \"abc\"",
+        "malformed JSON and env files return parse errors that name the format, and the line or key when one applies",
+        "a layer with an empty name is an app wiring error and panics in New",
+        "unreadable files return an error naming the path"
+      ]
+    },
+    {
+      "id": "bricks-html/accordion",
+      "repo": "bricks-html",
+      "path": "bricks/accordion",
+      "manifest": "bricks/accordion/brick.json",
+      "readme": "bricks/accordion/README.md",
+      "name": "accordion",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/accordion",
+      "spec": "1.x",
+      "when_to_use": "Collapsible FAQ, settings, and detail sections where headings reveal panels, single-open or multiple, collapsible or not.",
+      "failure_modes": [
+        "invalid HTML id or duplicate/invalid item id throws TypeError",
+        "empty item list, empty label, or non-string content/disabled/multiple/collapsible throws TypeError",
+        "open referencing an unknown item id throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/avatar",
+      "repo": "bricks-html",
+      "path": "bricks/avatar",
+      "manifest": "bricks/avatar/brick.json",
+      "readme": "bricks/avatar/README.md",
+      "name": "avatar",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/avatar",
+      "spec": "1.x",
+      "when_to_use": "Representing a person or team with a photo or initials fallback, optional size, and an online/offline/busy/away status dot.",
+      "failure_modes": [
+        "missing name and alt, src without alt, or empty src/alt/name throws TypeError",
+        "unknown size or unknown status throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/badge",
+      "repo": "bricks-html",
+      "path": "bricks/badge",
+      "manifest": "bricks/badge/brick.json",
+      "readme": "bricks/badge/README.md",
+      "name": "badge",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/badge",
+      "spec": "1.x",
+      "when_to_use": "Tables, lists, and cards that need a compact status or category label with semantic tones.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "unknown tone throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/breadcrumb",
+      "repo": "bricks-html",
+      "path": "bricks/breadcrumb",
+      "manifest": "bricks/breadcrumb/brick.json",
+      "readme": "bricks/breadcrumb/README.md",
+      "name": "breadcrumb",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/breadcrumb",
+      "spec": "1.x",
+      "when_to_use": "Nested pages that need an accessible breadcrumb trail with linked ancestors and an aria-current last item.",
+      "failure_modes": [
+        "empty or non-array items throws TypeError",
+        "an item with an empty label or a script URL href throws TypeError",
+        "empty ariaLabel throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/button",
+      "repo": "bricks-html",
+      "path": "bricks/button",
+      "manifest": "bricks/button/brick.json",
+      "readme": "bricks/button/README.md",
+      "name": "button",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/button",
+      "spec": "1.x",
+      "when_to_use": "Pages that need a button component with variants, sizes, disabled and loading states, and escaped labels.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "unknown variant, size, or type throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/checkbox",
+      "repo": "bricks-html",
+      "path": "bricks/checkbox",
+      "manifest": "bricks/checkbox/brick.json",
+      "readme": "bricks/checkbox/README.md",
+      "name": "checkbox",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/checkbox",
+      "spec": "1.x",
+      "when_to_use": "A single boolean opt-in with its own label, checked, required, disabled, and error-state ARIA wiring.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "missing or empty label throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/description-list",
+      "repo": "bricks-html",
+      "path": "bricks/description-list",
+      "manifest": "bricks/description-list/brick.json",
+      "readme": "bricks/description-list/README.md",
+      "name": "description-list",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/description-list",
+      "spec": "1.x",
+      "when_to_use": "Detail views and settings summaries that present term/description pairs as an accessible definition list.",
+      "failure_modes": [
+        "empty or non-array items throws TypeError",
+        "an item with an empty term or non-string description throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/dialog",
+      "repo": "bricks-html",
+      "path": "bricks/dialog",
+      "manifest": "bricks/dialog/brick.json",
+      "readme": "bricks/dialog/README.md",
+      "name": "dialog",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/dialog",
+      "spec": "1.x",
+      "when_to_use": "Confirmations, short forms, and modal details that need native browser focus trapping, Escape handling, and a backdrop.",
+      "failure_modes": [
+        "missing or empty title, non-string children or footer, empty closeLabel, or non-boolean open throws TypeError",
+        "invalid HTML id throws TypeError",
+        "unknown size throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/divider",
+      "repo": "bricks-html",
+      "path": "bricks/divider",
+      "manifest": "bricks/divider/brick.json",
+      "readme": "bricks/divider/README.md",
+      "name": "divider",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/divider",
+      "spec": "1.x",
+      "when_to_use": "Separating content sections or labelling alternatives between groups, with a plain rule or a labelled semantic separator.",
+      "failure_modes": [
+        "empty or non-string label throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/drawer",
+      "repo": "bricks-html",
+      "path": "bricks/drawer",
+      "manifest": "bricks/drawer/brick.json",
+      "readme": "bricks/drawer/README.md",
+      "name": "drawer",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/drawer",
+      "spec": "1.x",
+      "when_to_use": "Side panels and sheets that need native browser focus trapping, Escape handling, and a backdrop, docked to any edge of the viewport.",
+      "failure_modes": [
+        "missing or empty title, non-string children or footer, empty closeLabel, or non-boolean open throws TypeError",
+        "invalid HTML id throws TypeError",
+        "unknown side throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/dropdown-menu",
+      "repo": "bricks-html",
+      "path": "bricks/dropdown-menu",
+      "manifest": "bricks/dropdown-menu/brick.json",
+      "readme": "bricks/dropdown-menu/README.md",
+      "name": "dropdown-menu",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/dropdown-menu",
+      "spec": "1.x",
+      "when_to_use": "Compact action lists behind a trigger button with ARIA menu semantics, separators, danger items, and disabled items.",
+      "failure_modes": [
+        "missing or empty trigger, empty item list, empty label, duplicate/invalid item id, or non-boolean open/disabled/danger/separatorBefore throws TypeError",
+        "invalid HTML id throws TypeError",
+        "unknown align throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/empty-state",
+      "repo": "bricks-html",
+      "path": "bricks/empty-state",
+      "manifest": "bricks/empty-state/brick.json",
+      "readme": "bricks/empty-state/README.md",
+      "name": "empty-state",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/empty-state",
+      "spec": "1.x",
+      "when_to_use": "Empty lists, search results, and first-run screens that need a clear placeholder with icon, explanation, and action buttons.",
+      "failure_modes": [
+        "missing or empty title throws TypeError",
+        "non-string description or actions throws TypeError",
+        "unknown iconName throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/field",
+      "repo": "bricks-html",
+      "path": "bricks/field",
+      "manifest": "bricks/field/brick.json",
+      "readme": "bricks/field/README.md",
+      "name": "field",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/field",
+      "spec": "1.x",
+      "when_to_use": "Wiring a form control with its label, hint, error text, required mark, and aria-describedby/aria-invalid attributes.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "missing or empty label throws TypeError",
+        "control that is not a function, or that does not return a string, throws TypeError",
+        "non-string hint or error throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/icon-button",
+      "repo": "bricks-html",
+      "path": "bricks/icon-button",
+      "manifest": "bricks/icon-button/brick.json",
+      "readme": "bricks/icon-button/README.md",
+      "name": "icon-button",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/icon-button",
+      "spec": "1.x",
+      "when_to_use": "Compact icon-only actions (toolbar, menu, close, search) that need an accessible name, variants, sizes, and disabled or loading states.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "empty icon throws TypeError and an unknown icon name throws RangeError",
+        "unknown variant, size, or type throws RangeError",
+        "non-boolean pressed throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/input",
+      "repo": "bricks-html",
+      "path": "bricks/input",
+      "manifest": "bricks/input/brick.json",
+      "readme": "bricks/input/README.md",
+      "name": "input",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/input",
+      "spec": "1.x",
+      "when_to_use": "Single-line text entry with aria-describedby/aria-invalid wiring, invalid and disabled states, and escaped values.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/kbd",
+      "repo": "bricks-html",
+      "path": "bricks/kbd",
+      "manifest": "bricks/kbd/brick.json",
+      "readme": "bricks/kbd/README.md",
+      "name": "kbd",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/kbd",
+      "spec": "1.x",
+      "when_to_use": "Menus, help panels, and command palettes that show keyboard shortcuts as styled key caps.",
+      "failure_modes": [
+        "empty keys array, empty string, or empty combo segment throws TypeError",
+        "non-string key items throw TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/list",
+      "repo": "bricks-html",
+      "path": "bricks/list",
+      "manifest": "bricks/list/brick.json",
+      "readme": "bricks/list/README.md",
+      "name": "list",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/list",
+      "spec": "1.x",
+      "when_to_use": "Rendering a simple bulleted or numbered list of short escaped strings with an empty state.",
+      "failure_modes": [
+        "non-array items throws TypeError",
+        "items other than strings or numbers throw TypeError",
+        "non-string empty text throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/notice",
+      "repo": "bricks-html",
+      "path": "bricks/notice",
+      "manifest": "bricks/notice/brick.json",
+      "readme": "bricks/notice/README.md",
+      "name": "notice",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/notice",
+      "spec": "1.x",
+      "when_to_use": "Inline status or alert regions that announce a message with a semantic tone and icon.",
+      "failure_modes": [
+        "missing or non-string children throws TypeError",
+        "blank or non-string title throws TypeError",
+        "unknown tone throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/page-intro",
+      "repo": "bricks-html",
+      "path": "bricks/page-intro",
+      "manifest": "bricks/page-intro/brick.json",
+      "readme": "bricks/page-intro/README.md",
+      "name": "page-intro",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/page-intro",
+      "spec": "1.x",
+      "when_to_use": "Top of a page that needs a single h1, a short description, and optional action buttons.",
+      "failure_modes": [
+        "missing or empty title throws TypeError",
+        "non-string description or actions throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/pagination",
+      "repo": "bricks-html",
+      "path": "bricks/pagination",
+      "manifest": "bricks/pagination/brick.json",
+      "readme": "bricks/pagination/README.md",
+      "name": "pagination",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/pagination",
+      "spec": "1.x",
+      "when_to_use": "Long lists and tables that split across pages and need an accessible windowed page navigator with links or data-page buttons.",
+      "failure_modes": [
+        "non-integer or out-of-range current, total, or siblingCount throws RangeError",
+        "non-function hrefFor or empty ariaLabel throws TypeError",
+        "hrefFor returning an empty string or script URL throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/panel",
+      "repo": "bricks-html",
+      "path": "bricks/panel",
+      "manifest": "bricks/panel/brick.json",
+      "readme": "bricks/panel/README.md",
+      "name": "panel",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/panel",
+      "spec": "1.x",
+      "when_to_use": "Grouping related content into a bordered surface with an optional accessible heading and footer actions.",
+      "failure_modes": [
+        "missing or non-string children throws TypeError",
+        "blank or non-string title throws TypeError",
+        "non-string footer throws TypeError",
+        "invalid id throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/popover",
+      "repo": "bricks-html",
+      "path": "bricks/popover",
+      "manifest": "bricks/popover/brick.json",
+      "readme": "bricks/popover/README.md",
+      "name": "popover",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/popover",
+      "spec": "1.x",
+      "when_to_use": "Non-modal rich content anchored to a trigger button, with side/align placement and ARIA dialog semantics for supplementary details.",
+      "failure_modes": [
+        "missing or empty trigger, non-string children, or non-boolean open throws TypeError",
+        "invalid HTML id throws TypeError",
+        "unknown side or align throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/progress",
+      "repo": "bricks-html",
+      "path": "bricks/progress",
+      "manifest": "bricks/progress/brick.json",
+      "readme": "bricks/progress/README.md",
+      "name": "progress",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/progress",
+      "spec": "1.x",
+      "when_to_use": "Showing completion of a known task or an indeterminate loading state with an accessible native progressbar.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "non-positive or non-numeric max throws RangeError",
+        "missing or non-numeric value without indeterminate throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/radio",
+      "repo": "bricks-html",
+      "path": "bricks/radio",
+      "manifest": "bricks/radio/brick.json",
+      "readme": "bricks/radio/README.md",
+      "name": "radio",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/radio",
+      "spec": "1.x",
+      "when_to_use": "Mutually exclusive form options that need labelled radio inputs with group name, checked, required, disabled, and error-state ARIA wiring.",
+      "failure_modes": [
+        "missing or empty name or label throws TypeError",
+        "invalid HTML id throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/section-heading",
+      "repo": "bricks-html",
+      "path": "bricks/section-heading",
+      "manifest": "bricks/section-heading/brick.json",
+      "readme": "bricks/section-heading/README.md",
+      "name": "section-heading",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/section-heading",
+      "spec": "1.x",
+      "when_to_use": "Panel and page sections that need a heading at level 2-4 with an optional eyebrow, description, anchor id, and action buttons.",
+      "failure_modes": [
+        "missing or empty title throws TypeError",
+        "level outside 2-4 throws RangeError",
+        "invalid HTML id or non-string eyebrow, description, or actions throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/select",
+      "repo": "bricks-html",
+      "path": "bricks/select",
+      "manifest": "bricks/select/brick.json",
+      "readme": "bricks/select/README.md",
+      "name": "select",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/select",
+      "spec": "1.x",
+      "when_to_use": "Choosing one option from a short list with a placeholder, disabled options, and aria-describedby/aria-invalid wiring.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "empty or malformed options throws TypeError",
+        "non-string placeholder or describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/skeleton",
+      "repo": "bricks-html",
+      "path": "bricks/skeleton",
+      "manifest": "bricks/skeleton/brick.json",
+      "readme": "bricks/skeleton/README.md",
+      "name": "skeleton",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/skeleton",
+      "spec": "1.x",
+      "when_to_use": "Loading placeholders for text, blocks, and circles that keep layout stable while content loads.",
+      "failure_modes": [
+        "unknown variant or lines outside 1-10 throws RangeError",
+        "invalid width or height CSS length throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/skip-link",
+      "repo": "bricks-html",
+      "path": "bricks/skip-link",
+      "manifest": "bricks/skip-link/brick.json",
+      "readme": "bricks/skip-link/README.md",
+      "name": "skip-link",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/skip-link",
+      "spec": "1.x",
+      "when_to_use": "Pages with repeated navigation that need a keyboard skip-to-content link revealed on focus.",
+      "failure_modes": [
+        "target not matching an id selector throws TypeError",
+        "empty label throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/spinner",
+      "repo": "bricks-html",
+      "path": "bricks/spinner",
+      "manifest": "bricks/spinner/brick.json",
+      "readme": "bricks/spinner/README.md",
+      "name": "spinner",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/spinner",
+      "spec": "1.x",
+      "when_to_use": "Short indeterminate loading states that need a sized spinner, decorative by default with an optional screen-reader status label.",
+      "failure_modes": [
+        "unknown size throws RangeError",
+        "empty or non-string label throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/switch",
+      "repo": "bricks-html",
+      "path": "bricks/switch",
+      "manifest": "bricks/switch/brick.json",
+      "readme": "bricks/switch/README.md",
+      "name": "switch",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/switch",
+      "spec": "1.x",
+      "when_to_use": "On/off settings that need a labelled, keyboard-accessible switch with a styled track and disabled, required, and error-state wiring.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "invalid HTML id throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/table",
+      "repo": "bricks-html",
+      "path": "bricks/table",
+      "manifest": "bricks/table/brick.json",
+      "readme": "bricks/table/README.md",
+      "name": "table",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/table",
+      "spec": "1.x",
+      "when_to_use": "Rendering row data with a scrollable, keyboard-accessible region, column alignment, and an empty state.",
+      "failure_modes": [
+        "empty or malformed columns throws TypeError",
+        "non-array rows or non-string empty text throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/tabs",
+      "repo": "bricks-html",
+      "path": "bricks/tabs",
+      "manifest": "bricks/tabs/brick.json",
+      "readme": "bricks/tabs/README.md",
+      "name": "tabs",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/tabs",
+      "spec": "1.x",
+      "when_to_use": "Switching between related panels of content in place without leaving the page, with ARIA tabs, roving tabindex, and automatic or manual activation.",
+      "failure_modes": [
+        "invalid HTML id or duplicate/invalid item id throws TypeError",
+        "empty item list, empty label, or non-string content/disabled throws TypeError",
+        "unknown selected id, selecting a disabled item, unknown activation, or unknown orientation throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-html/text-link",
+      "repo": "bricks-html",
+      "path": "bricks/text-link",
+      "manifest": "bricks/text-link/brick.json",
+      "readme": "bricks/text-link/README.md",
+      "name": "text-link",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/text-link",
+      "spec": "1.x",
+      "when_to_use": "Inline navigation links with safe href validation, external-link attributes, current-page aria-current, and a subtle variant.",
+      "failure_modes": [
+        "empty href or script URLs (javascript:, vbscript:) throw TypeError",
+        "control characters in href throw TypeError",
+        "unknown variant throws RangeError; non-string children throw TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/textarea",
+      "repo": "bricks-html",
+      "path": "bricks/textarea",
+      "manifest": "bricks/textarea/brick.json",
+      "readme": "bricks/textarea/README.md",
+      "name": "textarea",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/textarea",
+      "spec": "1.x",
+      "when_to_use": "Multi-line text entry with aria-describedby/aria-invalid wiring and escaped content.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "non-positive or non-integer rows throws RangeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/toast",
+      "repo": "bricks-html",
+      "path": "bricks/toast",
+      "manifest": "bricks/toast/brick.json",
+      "readme": "bricks/toast/README.md",
+      "name": "toast",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/toast",
+      "spec": "1.x",
+      "when_to_use": "Non-blocking action feedback (saved, copied, failed) with tones, role=status/alert, and a dismiss button hook.",
+      "failure_modes": [
+        "unknown tone throws RangeError",
+        "non-string children, empty title or dismissLabel, invalid id, or non-boolean dismissible throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-html/tooltip",
+      "repo": "bricks-html",
+      "path": "bricks/tooltip",
+      "manifest": "bricks/tooltip/brick.json",
+      "readme": "bricks/tooltip/README.md",
+      "name": "tooltip",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-html",
+      "package": "bricks/tooltip",
+      "spec": "1.x",
+      "when_to_use": "Short text hints on hover and keyboard focus for icon buttons and compact controls, described by aria-describedby.",
+      "failure_modes": [
+        "missing or empty label or non-string children throws TypeError",
+        "invalid HTML id throws TypeError",
+        "unknown side throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-js/accordion",
+      "repo": "bricks-js",
+      "path": "packages/accordion",
+      "manifest": "packages/accordion/brick.json",
+      "readme": "packages/accordion/README.md",
+      "name": "accordion",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-accordion",
+      "package": "@brickbay/bricks-js-accordion",
+      "spec": "1.x",
+      "when_to_use": "Accordion and disclosure UIs in plain pages or framework hooks that need single or multiple open panels, optional collapse locking, pure keyboard navigation, and snapshot-safe subscriptions.",
+      "failure_modes": [
+        "missing or non-object options, empty or non-string item ids, non-array open, non-boolean multiple/collapsible, and non-function callbacks throw TypeError",
+        "duplicate item ids or open ids, unknown open ids, and more than one initial open item in single mode throw RangeError",
+        "toggle and setOpen throw RangeError for unknown ids; isOpen returns false for unknown ids",
+        "listener or onChange errors propagate after state changes, with every callback still invoked"
+      ]
+    },
+    {
+      "id": "bricks-js/announcer",
+      "repo": "bricks-js",
+      "path": "packages/announcer",
+      "manifest": "packages/announcer/brick.json",
+      "readme": "packages/announcer/README.md",
+      "name": "announcer",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-announcer",
+      "package": "@brickbay/bricks-js-announcer",
+      "spec": "1.x",
+      "when_to_use": "ARIA live-region announcements in plain pages or framework hooks that need polite and assertive message state, a default politeness, repeated-announcement notifications, and snapshot-safe subscriptions.",
+      "failure_modes": [
+        "non-object options or announce options, non-function listeners, and empty or non-string messages throw TypeError",
+        "unknown politeness strings throw RangeError; non-string politeness values throw TypeError",
+        "clear only notifies subscribers when a non-empty region actually changes, while announce always notifies",
+        "listener errors propagate after the state change, with remaining listeners still notified"
       ]
     },
     {
@@ -135,6 +1264,64 @@
       ]
     },
     {
+      "id": "bricks-js/focus-trap",
+      "repo": "bricks-js",
+      "path": "packages/focus-trap",
+      "manifest": "packages/focus-trap/brick.json",
+      "readme": "packages/focus-trap/README.md",
+      "name": "focus-trap",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-focus-trap",
+      "package": "@brickbay/bricks-js-focus-trap",
+      "spec": "1.x",
+      "when_to_use": "Custom modal dialogs and drawers that need keyboard focus trapping, Tab and Shift+Tab wrapping, Escape handling, and focus restoration.",
+      "failure_modes": [
+        "a container without querySelectorAll or contains throws TypeError",
+        "non-function onEscape throws TypeError",
+        "missing document throws Error from activate"
+      ]
+    },
+    {
+      "id": "bricks-js/form-state",
+      "repo": "bricks-js",
+      "path": "packages/form-state",
+      "manifest": "packages/form-state/brick.json",
+      "readme": "packages/form-state/README.md",
+      "name": "form-state",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-form-state",
+      "package": "@brickbay/bricks-js-form-state",
+      "spec": "1.x",
+      "when_to_use": "Forms that need field state (values, touched, errors, dirty) and submit orchestration, with validator functions supplied by the app.",
+      "failure_modes": [
+        "non-object initial or patch, non-array validators, non-function callbacks throw TypeError",
+        "a validator returning a non-string truthy value throws TypeError",
+        "a rejected onSubmit clears submitting and rethrows"
+      ]
+    },
+    {
       "id": "bricks-js/hash-router",
       "repo": "bricks-js",
       "path": "packages/hash-router",
@@ -165,6 +1352,66 @@
       ]
     },
     {
+      "id": "bricks-js/menu",
+      "repo": "bricks-js",
+      "path": "packages/menu",
+      "manifest": "packages/menu/brick.json",
+      "readme": "packages/menu/README.md",
+      "name": "menu",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-menu",
+      "package": "@brickbay/bricks-js-menu",
+      "spec": "1.x",
+      "when_to_use": "Dropdown and popup menus in plain pages or framework hooks that need open state, active-item tracking with disabled skipping, keyboard handling for arrows/Home/End/Enter/Space/Escape/Tab, selection, and loop control.",
+      "failure_modes": [
+        "missing or non-object options, empty or non-string item ids, non-array disabled, non-boolean loop, and non-function callbacks/listeners throw TypeError",
+        "duplicate item ids, unknown or disabled selected ids, and unknown disabled ids throw RangeError",
+        "setActive and select return false for unknown or disabled ids; select with no active item returns false",
+        "listener, onSelect, and onOpenChange errors propagate after state changes, with remaining callbacks still invoked"
+      ]
+    },
+    {
+      "id": "bricks-js/overlay",
+      "repo": "bricks-js",
+      "path": "packages/overlay",
+      "manifest": "packages/overlay/brick.json",
+      "readme": "packages/overlay/README.md",
+      "name": "overlay",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-overlay",
+      "package": "@brickbay/bricks-js-overlay",
+      "spec": "1.x",
+      "when_to_use": "Popovers, dialogs, drawers, and other overlays in plain pages or framework hooks that need pure open-state tracking with Escape and backdrop handling and reason-tagged change callbacks.",
+      "failure_modes": [
+        "non-object options, non-boolean open/modal, non-function onOpenChange/subscribers, and non-string or empty keys throw TypeError",
+        "unknown close reason strings throw RangeError, including when the overlay is already closed",
+        "close, backdropClick, and Escape are no-ops when the overlay is already closed; handleKey returns false",
+        "listener and onOpenChange errors propagate after state changes, with remaining callbacks still invoked"
+      ]
+    },
+    {
       "id": "bricks-js/pwa",
       "repo": "bricks-js",
       "path": "packages/pwa",
@@ -191,6 +1438,35 @@
         "invalid service worker URL or registration options reject with TypeError or RangeError",
         "createInstallPrompt without a usable window throws Error or TypeError",
         "prompt() resolves to unavailable when no prompt was captured; prompt rejections propagate"
+      ]
+    },
+    {
+      "id": "bricks-js/shortcuts",
+      "repo": "bricks-js",
+      "path": "packages/shortcuts",
+      "manifest": "packages/shortcuts/brick.json",
+      "readme": "packages/shortcuts/README.md",
+      "name": "shortcuts",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-shortcuts",
+      "package": "@brickbay/bricks-js-shortcuts",
+      "spec": "1.x",
+      "when_to_use": "Web apps and editors that need a small keyboard shortcut manager with scopes, edit-safe skipping, and preventDefault control.",
+      "failure_modes": [
+        "missing target or target without addEventListener throws Error",
+        "empty or malformed combo, non-function handler, or invalid scope throws TypeError",
+        "unknown key or modifier throws RangeError"
       ]
     },
     {
@@ -224,6 +1500,95 @@
       ]
     },
     {
+      "id": "bricks-js/store",
+      "repo": "bricks-js",
+      "path": "packages/store",
+      "manifest": "packages/store/brick.json",
+      "readme": "packages/store/README.md",
+      "name": "store",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-store",
+      "package": "@brickbay/bricks-js-store",
+      "spec": "1.x",
+      "when_to_use": "Browser or Node code that needs a small typed observable store with atomic set/update, snapshot-safe subscriptions, and selector subscriptions.",
+      "failure_modes": [
+        "missing options or initial throws TypeError",
+        "non-function listener, updater, selector, or equals throws TypeError",
+        "listener and selector errors propagate from set or update after state changes"
+      ]
+    },
+    {
+      "id": "bricks-js/tabs",
+      "repo": "bricks-js",
+      "path": "packages/tabs",
+      "manifest": "packages/tabs/brick.json",
+      "readme": "packages/tabs/README.md",
+      "name": "tabs",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-tabs",
+      "package": "@brickbay/bricks-js-tabs",
+      "spec": "1.x",
+      "when_to_use": "Tabs UI in plain pages or framework hooks that need pure selection state, disabled-item skipping, automatic or manual keyboard activation, orientation-aware arrow keys, Home/End, and loop control.",
+      "failure_modes": [
+        "missing or non-object options, empty or non-string item ids, non-boolean loop, and non-function onChange throw TypeError",
+        "duplicate item ids, unknown disabled ids, unknown or disabled explicit selected ids, and unknown activation or orientation values throw RangeError",
+        "select returns false for unknown or disabled ids instead of throwing",
+        "listener or onChange errors propagate after state changes, with every listener still notified"
+      ]
+    },
+    {
+      "id": "bricks-js/theme",
+      "repo": "bricks-js",
+      "path": "packages/theme",
+      "manifest": "packages/theme/brick.json",
+      "readme": "packages/theme/README.md",
+      "name": "theme",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": true,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-theme",
+      "package": "@brickbay/bricks-js-theme",
+      "spec": "1.x",
+      "when_to_use": "Web apps that need a light/dark/system theme preference applied to the root element (for example bricks-ui data-bb-theme tokens) with persistence and OS preference tracking.",
+      "failure_modes": [
+        "non-object options, empty storageKey, invalid storage, or non-function matchMedia throws TypeError",
+        "missing root element throws Error",
+        "unknown preference throws RangeError and non-function subscriber throws TypeError",
+        "storage read or write errors are ignored and the theme still applies in memory"
+      ]
+    },
+    {
       "id": "bricks-js/validation",
       "repo": "bricks-js",
       "path": "packages/validation",
@@ -253,11 +1618,100 @@
       ]
     },
     {
-      "id": "bricks-ui/badge",
-      "repo": "bricks-ui",
-      "path": "bricks/badge",
-      "manifest": "bricks/badge/brick.json",
-      "readme": "bricks/badge/README.md",
+      "id": "bricks-js/websocket",
+      "repo": "bricks-js",
+      "path": "packages/websocket",
+      "manifest": "packages/websocket/brick.json",
+      "readme": "packages/websocket/README.md",
+      "name": "websocket",
+      "type": "brick",
+      "language": "ts",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": false,
+        "network": true,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "@brickbay/bricks-js-websocket",
+      "package": "@brickbay/bricks-js-websocket",
+      "spec": "1.x",
+      "when_to_use": "Browser or Node apps that need a resilient WebSocket connection with bounded retries, exponential backoff and jitter, status events, and an injectable socket factory.",
+      "failure_modes": [
+        "missing url or bad option types throw TypeError",
+        "out-of-range backoff or retry numbers throw RangeError",
+        "no WebSocket implementation and no create factory throws Error at creation",
+        "constructor failures and socket errors call onError and follow the retry policy",
+        "send of a non-string throws TypeError; send while closed returns false"
+      ]
+    },
+    {
+      "id": "bricks-react/accordion",
+      "repo": "bricks-react",
+      "path": "packages/accordion",
+      "manifest": "packages/accordion/brick.json",
+      "readme": "packages/accordion/README.md",
+      "name": "accordion",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/accordion",
+      "spec": "1.x",
+      "when_to_use": "FAQ sections and expandable settings groups that need an accessible accordion with single or multiple open panels, collapsible control, and Arrow/Home/End keyboard navigation.",
+      "failure_modes": [
+        "empty items, duplicate or invalid item ids, or empty labels throw TypeError",
+        "an open entry referencing an unknown item id throws RangeError",
+        "unknown multiple/collapsible values behave as booleans; invalid types throw TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/avatar",
+      "repo": "bricks-react",
+      "path": "packages/avatar",
+      "manifest": "packages/avatar/brick.json",
+      "readme": "packages/avatar/README.md",
+      "name": "avatar",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/avatar",
+      "spec": "1.x",
+      "when_to_use": "User and team avatars that need an image with required alt text, initials fallback when no image is available, sizes, and a presence status dot.",
+      "failure_modes": [
+        "src without alt throws TypeError",
+        "missing both name and alt throws TypeError",
+        "unknown size or status throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-react/badge",
+      "repo": "bricks-react",
+      "path": "packages/badge",
+      "manifest": "packages/badge/brick.json",
+      "readme": "packages/badge/README.md",
       "name": "badge",
       "type": "brick",
       "language": "ts",
@@ -271,8 +1725,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/badge",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/badge",
       "spec": "1.x",
       "when_to_use": "Tables, lists, and cards that need a compact status or category label with semantic tones.",
       "failure_modes": [
@@ -281,11 +1735,40 @@
       ]
     },
     {
-      "id": "bricks-ui/button",
-      "repo": "bricks-ui",
-      "path": "bricks/button",
-      "manifest": "bricks/button/brick.json",
-      "readme": "bricks/button/README.md",
+      "id": "bricks-react/breadcrumb",
+      "repo": "bricks-react",
+      "path": "packages/breadcrumb",
+      "manifest": "packages/breadcrumb/brick.json",
+      "readme": "packages/breadcrumb/README.md",
+      "name": "breadcrumb",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/breadcrumb",
+      "spec": "1.x",
+      "when_to_use": "Nested pages that need an accessible breadcrumb trail with linked ancestors and an aria-current last item.",
+      "failure_modes": [
+        "empty or non-array items throws TypeError",
+        "an item with an empty label or a script URL href throws TypeError",
+        "empty ariaLabel throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/button",
+      "repo": "bricks-react",
+      "path": "packages/button",
+      "manifest": "packages/button/brick.json",
+      "readme": "packages/button/README.md",
       "name": "button",
       "type": "brick",
       "language": "ts",
@@ -299,8 +1782,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/button",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/button",
       "spec": "1.x",
       "when_to_use": "Pages that need a button component with variants, sizes, disabled and loading states, and escaped labels.",
       "failure_modes": [
@@ -309,11 +1792,11 @@
       ]
     },
     {
-      "id": "bricks-ui/checkbox",
-      "repo": "bricks-ui",
-      "path": "bricks/checkbox",
-      "manifest": "bricks/checkbox/brick.json",
-      "readme": "bricks/checkbox/README.md",
+      "id": "bricks-react/checkbox",
+      "repo": "bricks-react",
+      "path": "packages/checkbox",
+      "manifest": "packages/checkbox/brick.json",
+      "readme": "packages/checkbox/README.md",
       "name": "checkbox",
       "type": "brick",
       "language": "ts",
@@ -327,8 +1810,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/checkbox",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/checkbox",
       "spec": "1.x",
       "when_to_use": "A single boolean opt-in with its own label, checked, required, disabled, and error-state ARIA wiring.",
       "failure_modes": [
@@ -338,11 +1821,180 @@
       ]
     },
     {
-      "id": "bricks-ui/field",
-      "repo": "bricks-ui",
-      "path": "bricks/field",
-      "manifest": "bricks/field/brick.json",
-      "readme": "bricks/field/README.md",
+      "id": "bricks-react/description-list",
+      "repo": "bricks-react",
+      "path": "packages/description-list",
+      "manifest": "packages/description-list/brick.json",
+      "readme": "packages/description-list/README.md",
+      "name": "description-list",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/description-list",
+      "spec": "1.x",
+      "when_to_use": "Detail views and settings summaries that present term/description pairs as an accessible definition list.",
+      "failure_modes": [
+        "empty or non-array items throws TypeError",
+        "an item with an empty term or non-string description throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/dialog",
+      "repo": "bricks-react",
+      "path": "packages/dialog",
+      "manifest": "packages/dialog/brick.json",
+      "readme": "packages/dialog/README.md",
+      "name": "dialog",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/dialog",
+      "spec": "1.x",
+      "when_to_use": "Confirmations, short forms, and modal details that need native browser focus trapping, Escape handling, and a backdrop.",
+      "failure_modes": [
+        "missing or empty title, non-string children or footer, empty closeLabel, or non-boolean open throws TypeError",
+        "invalid HTML id throws TypeError",
+        "unknown size throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-react/divider",
+      "repo": "bricks-react",
+      "path": "packages/divider",
+      "manifest": "packages/divider/brick.json",
+      "readme": "packages/divider/README.md",
+      "name": "divider",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/divider",
+      "spec": "1.x",
+      "when_to_use": "Separating content sections or labelling alternatives between groups, with a plain rule or a labelled semantic separator.",
+      "failure_modes": [
+        "empty or non-string label throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/drawer",
+      "repo": "bricks-react",
+      "path": "packages/drawer",
+      "manifest": "packages/drawer/brick.json",
+      "readme": "packages/drawer/README.md",
+      "name": "drawer",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/drawer",
+      "spec": "1.x",
+      "when_to_use": "Edge panels for filters, carts, and navigation that slide in from a screen edge using a native modal dialog with focus trapping and Escape handling.",
+      "failure_modes": [
+        "invalid HTML id, missing or empty title, empty closeLabel, non-boolean open, or invalid side throws TypeError",
+        "unknown side throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-react/dropdown-menu",
+      "repo": "bricks-react",
+      "path": "packages/dropdown-menu",
+      "manifest": "packages/dropdown-menu/brick.json",
+      "readme": "packages/dropdown-menu/README.md",
+      "name": "dropdown-menu",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/dropdown-menu",
+      "spec": "1.x",
+      "when_to_use": "Row and toolbar action menus with a trigger button, roving focus, keyboard navigation, disabled and danger items, separators, and outside-click dismissal.",
+      "failure_modes": [
+        "invalid HTML id, empty trigger, empty items, duplicate or invalid item ids, or empty labels throw TypeError",
+        "unknown align throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-react/empty-state",
+      "repo": "bricks-react",
+      "path": "packages/empty-state",
+      "manifest": "packages/empty-state/brick.json",
+      "readme": "packages/empty-state/README.md",
+      "name": "empty-state",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/empty-state",
+      "spec": "1.x",
+      "when_to_use": "Empty lists, search results, and first-run screens that need a clear placeholder with icon, explanation, and action buttons.",
+      "failure_modes": [
+        "missing or empty title throws TypeError",
+        "non-string description or actions throws TypeError",
+        "unknown iconName throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-react/field",
+      "repo": "bricks-react",
+      "path": "packages/field",
+      "manifest": "packages/field/brick.json",
+      "readme": "packages/field/README.md",
       "name": "field",
       "type": "brick",
       "language": "ts",
@@ -356,8 +2008,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/field",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/field",
       "spec": "1.x",
       "when_to_use": "Wiring a form control with its label, hint, error text, required mark, and aria-describedby/aria-invalid attributes.",
       "failure_modes": [
@@ -368,11 +2020,41 @@
       ]
     },
     {
-      "id": "bricks-ui/input",
-      "repo": "bricks-ui",
-      "path": "bricks/input",
-      "manifest": "bricks/input/brick.json",
-      "readme": "bricks/input/README.md",
+      "id": "bricks-react/icon-button",
+      "repo": "bricks-react",
+      "path": "packages/icon-button",
+      "manifest": "packages/icon-button/brick.json",
+      "readme": "packages/icon-button/README.md",
+      "name": "icon-button",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/icon-button",
+      "spec": "1.x",
+      "when_to_use": "Compact icon-only actions (toolbar, menu, close, search) that need an accessible name, variants, sizes, and disabled or loading states.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "empty icon throws TypeError and an unknown icon name throws RangeError",
+        "unknown variant, size, or type throws RangeError",
+        "non-boolean pressed throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/input",
+      "repo": "bricks-react",
+      "path": "packages/input",
+      "manifest": "packages/input/brick.json",
+      "readme": "packages/input/README.md",
       "name": "input",
       "type": "brick",
       "language": "ts",
@@ -386,8 +2068,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/input",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/input",
       "spec": "1.x",
       "when_to_use": "Single-line text entry with aria-describedby/aria-invalid wiring, invalid and disabled states, and escaped values.",
       "failure_modes": [
@@ -396,11 +2078,39 @@
       ]
     },
     {
-      "id": "bricks-ui/list",
-      "repo": "bricks-ui",
-      "path": "bricks/list",
-      "manifest": "bricks/list/brick.json",
-      "readme": "bricks/list/README.md",
+      "id": "bricks-react/kbd",
+      "repo": "bricks-react",
+      "path": "packages/kbd",
+      "manifest": "packages/kbd/brick.json",
+      "readme": "packages/kbd/README.md",
+      "name": "kbd",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/kbd",
+      "spec": "1.x",
+      "when_to_use": "Menus, help panels, and command palettes that show keyboard shortcuts as styled key caps.",
+      "failure_modes": [
+        "empty keys array, empty string, or empty combo segment throws TypeError",
+        "non-string key items throw TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/list",
+      "repo": "bricks-react",
+      "path": "packages/list",
+      "manifest": "packages/list/brick.json",
+      "readme": "packages/list/README.md",
       "name": "list",
       "type": "brick",
       "language": "ts",
@@ -414,8 +2124,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/list",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/list",
       "spec": "1.x",
       "when_to_use": "Rendering a simple bulleted or numbered list of short escaped strings with an empty state.",
       "failure_modes": [
@@ -425,11 +2135,11 @@
       ]
     },
     {
-      "id": "bricks-ui/notice",
-      "repo": "bricks-ui",
-      "path": "bricks/notice",
-      "manifest": "bricks/notice/brick.json",
-      "readme": "bricks/notice/README.md",
+      "id": "bricks-react/notice",
+      "repo": "bricks-react",
+      "path": "packages/notice",
+      "manifest": "packages/notice/brick.json",
+      "readme": "packages/notice/README.md",
       "name": "notice",
       "type": "brick",
       "language": "ts",
@@ -443,8 +2153,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/notice",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/notice",
       "spec": "1.x",
       "when_to_use": "Inline status or alert regions that announce a message with a semantic tone and icon.",
       "failure_modes": [
@@ -454,11 +2164,11 @@
       ]
     },
     {
-      "id": "bricks-ui/page-intro",
-      "repo": "bricks-ui",
-      "path": "bricks/page-intro",
-      "manifest": "bricks/page-intro/brick.json",
-      "readme": "bricks/page-intro/README.md",
+      "id": "bricks-react/page-intro",
+      "repo": "bricks-react",
+      "path": "packages/page-intro",
+      "manifest": "packages/page-intro/brick.json",
+      "readme": "packages/page-intro/README.md",
       "name": "page-intro",
       "type": "brick",
       "language": "ts",
@@ -472,8 +2182,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/page-intro",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/page-intro",
       "spec": "1.x",
       "when_to_use": "Top of a page that needs a single h1, a short description, and optional action buttons.",
       "failure_modes": [
@@ -482,11 +2192,40 @@
       ]
     },
     {
-      "id": "bricks-ui/panel",
-      "repo": "bricks-ui",
-      "path": "bricks/panel",
-      "manifest": "bricks/panel/brick.json",
-      "readme": "bricks/panel/README.md",
+      "id": "bricks-react/pagination",
+      "repo": "bricks-react",
+      "path": "packages/pagination",
+      "manifest": "packages/pagination/brick.json",
+      "readme": "packages/pagination/README.md",
+      "name": "pagination",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/pagination",
+      "spec": "1.x",
+      "when_to_use": "Long lists and tables that split across pages and need an accessible windowed page navigator with links or data-page buttons.",
+      "failure_modes": [
+        "non-integer or out-of-range current, total, or siblingCount throws RangeError",
+        "non-function hrefFor or empty ariaLabel throws TypeError",
+        "hrefFor returning an empty string or script URL throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/panel",
+      "repo": "bricks-react",
+      "path": "packages/panel",
+      "manifest": "packages/panel/brick.json",
+      "readme": "packages/panel/README.md",
       "name": "panel",
       "type": "brick",
       "language": "ts",
@@ -500,8 +2239,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/panel",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/panel",
       "spec": "1.x",
       "when_to_use": "Grouping related content into a bordered surface with an optional accessible heading and footer actions.",
       "failure_modes": [
@@ -512,11 +2251,39 @@
       ]
     },
     {
-      "id": "bricks-ui/progress",
-      "repo": "bricks-ui",
-      "path": "bricks/progress",
-      "manifest": "bricks/progress/brick.json",
-      "readme": "bricks/progress/README.md",
+      "id": "bricks-react/popover",
+      "repo": "bricks-react",
+      "path": "packages/popover",
+      "manifest": "packages/popover/brick.json",
+      "readme": "packages/popover/README.md",
+      "name": "popover",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/popover",
+      "spec": "1.x",
+      "when_to_use": "Anchored interactive content such as filters, inline forms, or details toggled from a trigger button with Escape and outside-click dismissal.",
+      "failure_modes": [
+        "invalid HTML id or empty trigger throws TypeError",
+        "unknown side or align throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-react/progress",
+      "repo": "bricks-react",
+      "path": "packages/progress",
+      "manifest": "packages/progress/brick.json",
+      "readme": "packages/progress/README.md",
       "name": "progress",
       "type": "brick",
       "language": "ts",
@@ -530,8 +2297,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/progress",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/progress",
       "spec": "1.x",
       "when_to_use": "Showing completion of a known task or an indeterminate loading state with an accessible native progressbar.",
       "failure_modes": [
@@ -541,11 +2308,69 @@
       ]
     },
     {
-      "id": "bricks-ui/select",
-      "repo": "bricks-ui",
-      "path": "bricks/select",
-      "manifest": "bricks/select/brick.json",
-      "readme": "bricks/select/README.md",
+      "id": "bricks-react/radio",
+      "repo": "bricks-react",
+      "path": "packages/radio",
+      "manifest": "packages/radio/brick.json",
+      "readme": "packages/radio/README.md",
+      "name": "radio",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/radio",
+      "spec": "1.x",
+      "when_to_use": "Mutually exclusive form options that need labelled radio inputs with group name, checked, required, disabled, and error-state ARIA wiring.",
+      "failure_modes": [
+        "missing or empty name or label throws TypeError",
+        "invalid HTML id throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/section-heading",
+      "repo": "bricks-react",
+      "path": "packages/section-heading",
+      "manifest": "packages/section-heading/brick.json",
+      "readme": "packages/section-heading/README.md",
+      "name": "section-heading",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/section-heading",
+      "spec": "1.x",
+      "when_to_use": "Panel and page sections that need a heading at level 2-4 with an optional eyebrow, description, anchor id, and action buttons.",
+      "failure_modes": [
+        "missing or empty title throws TypeError",
+        "level outside 2-4 throws RangeError",
+        "invalid HTML id or non-string eyebrow, description, or actions throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/select",
+      "repo": "bricks-react",
+      "path": "packages/select",
+      "manifest": "packages/select/brick.json",
+      "readme": "packages/select/README.md",
       "name": "select",
       "type": "brick",
       "language": "ts",
@@ -559,8 +2384,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/select",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/select",
       "spec": "1.x",
       "when_to_use": "Choosing one option from a short list with a placeholder, disabled options, and aria-describedby/aria-invalid wiring.",
       "failure_modes": [
@@ -570,11 +2395,124 @@
       ]
     },
     {
-      "id": "bricks-ui/table",
-      "repo": "bricks-ui",
-      "path": "bricks/table",
-      "manifest": "bricks/table/brick.json",
-      "readme": "bricks/table/README.md",
+      "id": "bricks-react/skeleton",
+      "repo": "bricks-react",
+      "path": "packages/skeleton",
+      "manifest": "packages/skeleton/brick.json",
+      "readme": "packages/skeleton/README.md",
+      "name": "skeleton",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/skeleton",
+      "spec": "1.x",
+      "when_to_use": "Loading placeholders for text, blocks, and circles that keep layout stable while content loads.",
+      "failure_modes": [
+        "unknown variant or lines outside 1-10 throws RangeError",
+        "invalid width or height CSS length throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/skip-link",
+      "repo": "bricks-react",
+      "path": "packages/skip-link",
+      "manifest": "packages/skip-link/brick.json",
+      "readme": "packages/skip-link/README.md",
+      "name": "skip-link",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/skip-link",
+      "spec": "1.x",
+      "when_to_use": "Pages with repeated navigation that need a keyboard skip-to-content link revealed on focus.",
+      "failure_modes": [
+        "target not matching an id selector throws TypeError",
+        "empty label throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/spinner",
+      "repo": "bricks-react",
+      "path": "packages/spinner",
+      "manifest": "packages/spinner/brick.json",
+      "readme": "packages/spinner/README.md",
+      "name": "spinner",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/spinner",
+      "spec": "1.x",
+      "when_to_use": "Short indeterminate loading states that need a sized spinner, decorative by default with an optional screen-reader status label.",
+      "failure_modes": [
+        "unknown size throws RangeError",
+        "empty or non-string label throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/switch",
+      "repo": "bricks-react",
+      "path": "packages/switch",
+      "manifest": "packages/switch/brick.json",
+      "readme": "packages/switch/README.md",
+      "name": "switch",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/switch",
+      "spec": "1.x",
+      "when_to_use": "On/off settings that need a labelled, keyboard-accessible switch with a styled track and disabled, required, and error-state wiring.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "invalid HTML id throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/table",
+      "repo": "bricks-react",
+      "path": "packages/table",
+      "manifest": "packages/table/brick.json",
+      "readme": "packages/table/README.md",
       "name": "table",
       "type": "brick",
       "language": "ts",
@@ -588,8 +2526,8 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/table",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/table",
       "spec": "1.x",
       "when_to_use": "Rendering row data with a scrollable, keyboard-accessible region, column alignment, and an empty state.",
       "failure_modes": [
@@ -598,11 +2536,69 @@
       ]
     },
     {
-      "id": "bricks-ui/textarea",
-      "repo": "bricks-ui",
-      "path": "bricks/textarea",
-      "manifest": "bricks/textarea/brick.json",
-      "readme": "bricks/textarea/README.md",
+      "id": "bricks-react/tabs",
+      "repo": "bricks-react",
+      "path": "packages/tabs",
+      "manifest": "packages/tabs/brick.json",
+      "readme": "packages/tabs/README.md",
+      "name": "tabs",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/tabs",
+      "spec": "1.x",
+      "when_to_use": "Tabbed panels that switch content in place with automatic or manual activation, horizontal or vertical orientation, and Arrow/Home/End keyboard support.",
+      "failure_modes": [
+        "empty items, duplicate or invalid item ids, or empty labels throw TypeError",
+        "unknown activation or orientation throws RangeError",
+        "an unknown or disabled selected id throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-react/text-link",
+      "repo": "bricks-react",
+      "path": "packages/text-link",
+      "manifest": "packages/text-link/brick.json",
+      "readme": "packages/text-link/README.md",
+      "name": "text-link",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/text-link",
+      "spec": "1.x",
+      "when_to_use": "Inline navigation links with safe href validation, external-link attributes, current-page aria-current, and a subtle variant.",
+      "failure_modes": [
+        "empty href or script URLs (javascript:, vbscript:) throw TypeError",
+        "control characters in href throw TypeError",
+        "unknown variant throws RangeError; non-string children throw TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/textarea",
+      "repo": "bricks-react",
+      "path": "packages/textarea",
+      "manifest": "packages/textarea/brick.json",
+      "readme": "packages/textarea/README.md",
       "name": "textarea",
       "type": "brick",
       "language": "ts",
@@ -616,14 +2612,70 @@
         "single-writer": false,
         "needs-admin": false
       },
-      "module": "github.com/brickbay/bricks-ui",
-      "package": "bricks/textarea",
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/textarea",
       "spec": "1.x",
       "when_to_use": "Multi-line text entry with aria-describedby/aria-invalid wiring and escaped content.",
       "failure_modes": [
         "invalid HTML id throws TypeError",
         "non-positive or non-integer rows throws RangeError",
         "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/toast",
+      "repo": "bricks-react",
+      "path": "packages/toast",
+      "manifest": "packages/toast/brick.json",
+      "readme": "packages/toast/README.md",
+      "name": "toast",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/toast",
+      "spec": "1.x",
+      "when_to_use": "Non-blocking action feedback (saved, copied, failed) with tones, role=status/alert, and a dismiss button hook.",
+      "failure_modes": [
+        "unknown tone throws RangeError",
+        "non-string children, empty title or dismissLabel, invalid id, or non-boolean dismissible throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-react/tooltip",
+      "repo": "bricks-react",
+      "path": "packages/tooltip",
+      "manifest": "packages/tooltip/brick.json",
+      "readme": "packages/tooltip/README.md",
+      "name": "tooltip",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-react",
+      "package": "packages/tooltip",
+      "spec": "1.x",
+      "when_to_use": "Short helper text that appears on hover or keyboard focus for icon buttons, abbreviations, and truncated labels, wired with aria-describedby.",
+      "failure_modes": [
+        "invalid HTML id or empty label throws TypeError",
+        "unknown side throws RangeError"
       ]
     }
   ]

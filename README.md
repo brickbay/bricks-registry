@@ -18,6 +18,8 @@ The catalog shape and determinism rules are specified in [`bricks-spec/docs/cata
 | [`registry.config.json`](registry.config.json) | Source repos to scan: `name`, `url`, `ref`. |
 | [`internal/registry/registry.go`](internal/registry/registry.go) | Scanner and catalog builder (`BuildCatalog`). |
 | [`cmd/generate/main.go`](cmd/generate/main.go) | CLI to build or check the catalog. |
+| [`site/`](site/) | Static catalog browser (HTML/CSS/JS): search, repo/language/kind filters, brick detail drawer with README. |
+| [`cmd/site/main.go`](cmd/site/main.go) | CLI that assembles `_site/` from `site/`, `catalog.json`, and `assets/logo.svg`. |
 
 ## Generate
 
@@ -40,7 +42,7 @@ Generation scans each source repo for `brick.json` files (skipping `.git`, `node
 
 ## How CI works
 
-[`.github/workflows/ci.yml`](.github/workflows/ci.yml) checks out this repo plus `bricks-spec`, `bricks-go`, `bricks-ui`, and `bricks-js` at `main` as sibling directories, runs the tests, and fails if `catalog.json` differs from a fresh generation. A weekly schedule catches upstream brick changes that were not yet cataloged.
+[`.github/workflows/ci.yml`](.github/workflows/ci.yml) checks out this repo plus `bricks-spec`, `bricks-go`, `bricks-html`, `bricks-js`, and `bricks-react` at `main` as sibling directories, runs the tests, and fails if `catalog.json` differs from a fresh generation. A weekly schedule catches upstream brick changes that were not yet cataloged.
 
 ## Adding a source repo
 
@@ -51,3 +53,14 @@ Generation scans each source repo for `brick.json` files (skipping `.git`, `node
 ## Consuming the catalog
 
 Read `catalog.json` over HTTPS (for example from `raw.githubusercontent.com`) or from a checkout. Each brick entry carries its manifest fields plus `id`, `repo`, `path`, `manifest`, and `readme`. Brick versions come from each repo's native package metadata or tags; catalog versioning is an open decision, so only `ref` is recorded today.
+
+## Static site
+
+`site/` is a dependency-free static browser for the catalog. It fetches `catalog.json` at runtime and lets visitors search and filter bricks by repo, language, and kind, then open a detail drawer with manifest fields, capabilities, failure modes, and the brick's README (fetched from `raw.githubusercontent.com`).
+
+```text
+make site-build   # writes _site/ (site/ + catalog.json + assets/logo.svg)
+make site-serve   # builds and serves _site/ on http://localhost:8080
+```
+
+[`.github/workflows/pages.yml`](.github/workflows/pages.yml) builds `_site/` and deploys it to GitHub Pages on pushes to `main` that touch the site or catalog. The site targets `registry.brickbay.dev` via [`site/CNAME`](site/CNAME): enable Pages with GitHub Actions as the source and point the `registry` DNS record at GitHub Pages (or set the custom domain in repo Settings → Pages).

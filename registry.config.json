@@ -6,13 +6,18 @@
       "ref": "main"
     },
     {
-      "name": "bricks-ui",
-      "url": "https://github.com/brickbay/bricks-ui",
+      "name": "bricks-html",
+      "url": "https://github.com/brickbay/bricks-html",
       "ref": "main"
     },
     {
       "name": "bricks-js",
       "url": "https://github.com/brickbay/bricks-js",
+      "ref": "main"
+    },
+    {
+      "name": "bricks-react",
+      "url": "https://github.com/brickbay/bricks-react",
       "ref": "main"
     }
   ]
