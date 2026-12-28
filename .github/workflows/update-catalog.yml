@@ -15,12 +15,23 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bricks-registry
     steps:
       - name: Check out bricks-registry
         uses: actions/checkout@v4
+        with:
+          path: bricks-registry
+      - name: Check out sibling bricks-spec
+        uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-spec
+          ref: main
+          path: bricks-spec
       - uses: actions/setup-go@v5
         with:
-          go-version-file: go.mod
+          go-version-file: bricks-registry/go.mod
           cache: true
       - name: Regenerate catalog from source repos
         run: go run ./cmd/generate --remote
