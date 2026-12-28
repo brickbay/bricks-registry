@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  catalog:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bricks-registry
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: bricks-registry
+      - uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-spec
+          ref: main
+          path: bricks-spec
+      - uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-go
+          ref: main
+          path: bricks-go
+      - uses: actions/checkout@v4
+        with:
+          repository: brickbay/bricks-ui
+          ref: main
+          path: bricks-ui
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: bricks-registry/go.mod
+          cache: true
+      - name: Check formatting
+        shell: bash
+        run: |
+          files="$(gofmt -l .)"
+          if [ -n "$files" ]; then
+            echo "gofmt needed for:"
+            echo "$files"
+            exit 1
+          fi
+      - name: Vet
+        run: go vet ./...
+      - name: Test
+        run: go test -count=1 ./...
+      - name: Check catalog is up to date
+        run: go run ./cmd/generate --root .. --check

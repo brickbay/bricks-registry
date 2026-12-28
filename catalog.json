@@ -1,0 +1,46 @@
+{
+  "catalog_version": 1,
+  "sources": [
+    {
+      "repo": "bricks-go",
+      "url": "https://github.com/brickbay/bricks-go",
+      "ref": "main"
+    },
+    {
+      "repo": "bricks-ui",
+      "url": "https://github.com/brickbay/bricks-ui",
+      "ref": "main"
+    }
+  ],
+  "bricks": [
+    {
+      "id": "bricks-go/cli",
+      "repo": "bricks-go",
+      "path": "pkg/cli",
+      "manifest": "pkg/cli/brick.json",
+      "readme": "pkg/cli/README.md",
+      "name": "cli",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/cli",
+      "spec": "1.x",
+      "when_to_use": "Command-line apps that need typed flags, set versus unset tracking for config precedence, deterministic usage text, and standard exit codes.",
+      "failure_modes": [
+        "usage errors (unknown flag, missing value, invalid value, missing required flag, validation failure) print the error and synopsis and exit with the usage code",
+        "runtime errors from the app handler print the error and exit with the error code",
+        "invalid app wiring (including a mismatched or rejecting validator default) is reported before parsing and exits with the error code"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "repos": [
+    {
+      "name": "bricks-go",
+      "url": "https://github.com/brickbay/bricks-go",
+      "ref": "main"
+    },
+    {
+      "name": "bricks-ui",
+      "url": "https://github.com/brickbay/bricks-ui",
+      "ref": "main"
+    }
+  ]
+}
