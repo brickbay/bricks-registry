@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  actions: write
 
 concurrency:
   group: update-catalog
@@ -36,9 +37,11 @@ jobs:
       - name: Regenerate catalog from source repos
         run: go run ./cmd/generate --remote
       - name: Commit catalog changes
+        id: commit
         run: |
           if git diff --quiet -- catalog.json; then
             echo "catalog.json is up to date"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
             exit 0
           fi
           git config user.name "github-actions[bot]"
@@ -47,3 +50,9 @@ jobs:
           git commit -m "Update catalog from source repos"
           git pull --rebase
           git push
+          echo "changed=true" >> "$GITHUB_OUTPUT"
+      - name: Trigger Pages deploy
+        if: steps.commit.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main
