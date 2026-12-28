@@ -41,6 +41,380 @@
         "runtime errors from the app handler print the error and exit with the error code",
         "invalid app wiring (including a mismatched or rejecting validator default) is reported before parsing and exits with the error code"
       ]
+    },
+    {
+      "id": "bricks-ui/badge",
+      "repo": "bricks-ui",
+      "path": "bricks/badge",
+      "manifest": "bricks/badge/brick.json",
+      "readme": "bricks/badge/README.md",
+      "name": "badge",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/badge",
+      "spec": "1.x",
+      "when_to_use": "Tables, lists, and cards that need a compact status or category label with semantic tones.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "unknown tone throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/button",
+      "repo": "bricks-ui",
+      "path": "bricks/button",
+      "manifest": "bricks/button/brick.json",
+      "readme": "bricks/button/README.md",
+      "name": "button",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/button",
+      "spec": "1.x",
+      "when_to_use": "Pages that need a button component with variants, sizes, disabled and loading states, and escaped labels.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "unknown variant, size, or type throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/checkbox",
+      "repo": "bricks-ui",
+      "path": "bricks/checkbox",
+      "manifest": "bricks/checkbox/brick.json",
+      "readme": "bricks/checkbox/README.md",
+      "name": "checkbox",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/checkbox",
+      "spec": "1.x",
+      "when_to_use": "A single boolean opt-in with its own label, checked, required, disabled, and error-state ARIA wiring.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "missing or empty label throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/field",
+      "repo": "bricks-ui",
+      "path": "bricks/field",
+      "manifest": "bricks/field/brick.json",
+      "readme": "bricks/field/README.md",
+      "name": "field",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/field",
+      "spec": "1.x",
+      "when_to_use": "Wiring a form control with its label, hint, error text, required mark, and aria-describedby/aria-invalid attributes.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "missing or empty label throws TypeError",
+        "control that is not a function, or that does not return a string, throws TypeError",
+        "non-string hint or error throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/input",
+      "repo": "bricks-ui",
+      "path": "bricks/input",
+      "manifest": "bricks/input/brick.json",
+      "readme": "bricks/input/README.md",
+      "name": "input",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/input",
+      "spec": "1.x",
+      "when_to_use": "Single-line text entry with aria-describedby/aria-invalid wiring, invalid and disabled states, and escaped values.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "non-string describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/list",
+      "repo": "bricks-ui",
+      "path": "bricks/list",
+      "manifest": "bricks/list/brick.json",
+      "readme": "bricks/list/README.md",
+      "name": "list",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/list",
+      "spec": "1.x",
+      "when_to_use": "Rendering a simple bulleted or numbered list of short escaped strings with an empty state.",
+      "failure_modes": [
+        "non-array items throws TypeError",
+        "items other than strings or numbers throw TypeError",
+        "non-string empty text throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/notice",
+      "repo": "bricks-ui",
+      "path": "bricks/notice",
+      "manifest": "bricks/notice/brick.json",
+      "readme": "bricks/notice/README.md",
+      "name": "notice",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/notice",
+      "spec": "1.x",
+      "when_to_use": "Inline status or alert regions that announce a message with a semantic tone and icon.",
+      "failure_modes": [
+        "missing or non-string children throws TypeError",
+        "blank or non-string title throws TypeError",
+        "unknown tone throws RangeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/page-intro",
+      "repo": "bricks-ui",
+      "path": "bricks/page-intro",
+      "manifest": "bricks/page-intro/brick.json",
+      "readme": "bricks/page-intro/README.md",
+      "name": "page-intro",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/page-intro",
+      "spec": "1.x",
+      "when_to_use": "Top of a page that needs a single h1, a short description, and optional action buttons.",
+      "failure_modes": [
+        "missing or empty title throws TypeError",
+        "non-string description or actions throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/panel",
+      "repo": "bricks-ui",
+      "path": "bricks/panel",
+      "manifest": "bricks/panel/brick.json",
+      "readme": "bricks/panel/README.md",
+      "name": "panel",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/panel",
+      "spec": "1.x",
+      "when_to_use": "Grouping related content into a bordered surface with an optional accessible heading and footer actions.",
+      "failure_modes": [
+        "missing or non-string children throws TypeError",
+        "blank or non-string title throws TypeError",
+        "non-string footer throws TypeError",
+        "invalid id throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/progress",
+      "repo": "bricks-ui",
+      "path": "bricks/progress",
+      "manifest": "bricks/progress/brick.json",
+      "readme": "bricks/progress/README.md",
+      "name": "progress",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/progress",
+      "spec": "1.x",
+      "when_to_use": "Showing completion of a known task or an indeterminate loading state with an accessible native progressbar.",
+      "failure_modes": [
+        "missing or empty label throws TypeError",
+        "non-positive or non-numeric max throws RangeError",
+        "missing or non-numeric value without indeterminate throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/select",
+      "repo": "bricks-ui",
+      "path": "bricks/select",
+      "manifest": "bricks/select/brick.json",
+      "readme": "bricks/select/README.md",
+      "name": "select",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/select",
+      "spec": "1.x",
+      "when_to_use": "Choosing one option from a short list with a placeholder, disabled options, and aria-describedby/aria-invalid wiring.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "empty or malformed options throws TypeError",
+        "non-string placeholder or describedBy throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/table",
+      "repo": "bricks-ui",
+      "path": "bricks/table",
+      "manifest": "bricks/table/brick.json",
+      "readme": "bricks/table/README.md",
+      "name": "table",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/table",
+      "spec": "1.x",
+      "when_to_use": "Rendering row data with a scrollable, keyboard-accessible region, column alignment, and an empty state.",
+      "failure_modes": [
+        "empty or malformed columns throws TypeError",
+        "non-array rows or non-string empty text throws TypeError"
+      ]
+    },
+    {
+      "id": "bricks-ui/textarea",
+      "repo": "bricks-ui",
+      "path": "bricks/textarea",
+      "manifest": "bricks/textarea/brick.json",
+      "readme": "bricks/textarea/README.md",
+      "name": "textarea",
+      "type": "brick",
+      "language": "ts",
+      "kind": "copy-in",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-ui",
+      "package": "bricks/textarea",
+      "spec": "1.x",
+      "when_to_use": "Multi-line text entry with aria-describedby/aria-invalid wiring and escaped content.",
+      "failure_modes": [
+        "invalid HTML id throws TypeError",
+        "non-positive or non-integer rows throws RangeError",
+        "non-string describedBy throws TypeError"
+      ]
     }
   ]
 }
