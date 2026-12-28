@@ -45,8 +45,12 @@
     <p class="eyebrow">brickbay registry</p>
     <h1>Every brick, one catalog</h1>
     <p class="lede">
-      Generated from <code>brick.json</code> manifests across every Brickbay repository.
-      Search, filter, and inspect each brick's manifest and README before copying or linking it.
+      A brick is one small component behind one public API, shipped with a
+      <code>brick.json</code> manifest, README, and tests. This catalog lists every
+      brick published across the Brickbay repositories, merged from the manifests
+      themselves and validated against <code>bricks-spec</code>: search by name or need,
+      filter by repo, language, and kind, then open a brick to read its manifest and
+      README before copying or linking it.
     </p>
     <dl class="stats" id="stats" aria-label="Catalog summary">
       <div class="stat"><dt>Bricks</dt><dd id="stat-bricks">–</dd></div>
@@ -54,6 +58,25 @@
       <div class="stat"><dt>Languages</dt><dd id="stat-languages">–</dd></div>
       <div class="stat"><dt>Kinds</dt><dd id="stat-kinds">–</dd></div>
     </dl>
+  </section>
+
+  <section class="explain" aria-label="How to read this catalog">
+    <div class="explain-item">
+      <h2>Copy-in or linked</h2>
+      <p><strong>copy-in</strong> bricks are source files copied into your app; <strong>linked</strong> bricks are imported as a package dependency.</p>
+    </div>
+    <div class="explain-item">
+      <h2>Capabilities</h2>
+      <p><code>offline</code>, <code>network</code>, <code>durable</code>, <code>single-writer</code>, and <code>needs-admin</code> flags come from each manifest. Cards show only the flags that are true; the detail view lists them all.</p>
+    </div>
+    <div class="explain-item">
+      <h2>When to use</h2>
+      <p>Each card answers one question: what the brick is for. Open it for the exact import path, failure modes, capabilities, and the full README.</p>
+    </div>
+    <div class="explain-item">
+      <h2>Generated, not hand-listed</h2>
+      <p>The catalog is rebuilt from <code>brick.json</code> files in each source repo (<a href="https://github.com/brickbay/bricks-registry/blob/main/registry.config.json">registry.config.json</a>). Every entry passes the <a href="https://github.com/brickbay/bricks-spec">bricks-spec</a> checks.</p>
+    </div>
   </section>
 
   <section class="controls" aria-label="Catalog filters">
@@ -99,6 +122,7 @@
     <div>
       <p class="drawer-repo" id="drawer-repo"></p>
       <h2 class="drawer-title" id="drawer-title"></h2>
+      <p class="drawer-badges" id="drawer-badges"></p>
     </div>
     <button type="button" id="drawer-close" class="icon-btn" aria-label="Close details" title="Close details">
       <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>

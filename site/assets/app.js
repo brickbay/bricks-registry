@@ -34,6 +34,7 @@ const els = {
   backdrop: document.getElementById("drawer-backdrop"),
   drawerRepo: document.getElementById("drawer-repo"),
   drawerTitle: document.getElementById("drawer-title"),
+  drawerBadges: document.getElementById("drawer-badges"),
   drawerBody: document.getElementById("drawer-body"),
   drawerClose: document.getElementById("drawer-close"),
   themeToggle: document.getElementById("theme-toggle"),
@@ -140,15 +141,16 @@ function cardMarkup(brick) {
     .map((key) => `<span class="tag tag-cap">${escapeHtml(key)}</span>`)
     .join("");
   return `
-    <button type="button" class="card" data-brick-id="${escapeHtml(brick.id)}">
+    <button type="button" class="card" data-brick-id="${escapeHtml(brick.id)}" aria-label="Open details for ${escapeHtml(brick.id)}">
       <span class="card-head">
         <span class="card-name">${escapeHtml(brick.name)}</span>
         <span class="repo-badge">${escapeHtml(brick.repo)}</span>
       </span>
+      <span class="card-label">When to use</span>
       <span class="card-desc">${escapeHtml(brick.when_to_use ?? "")}</span>
       <span class="card-meta">
-        <span class="tag">${escapeHtml(brick.language)}</span>
-        <span class="tag">${escapeHtml(brick.kind)}</span>
+        <span class="tag tag-lang">${escapeHtml(brick.language)}</span>
+        <span class="tag tag-kind tag-kind-${escapeHtml(brick.kind)}">${escapeHtml(brick.kind)}</span>
         ${caps}
       </span>
     </button>`;
@@ -393,15 +395,23 @@ function renderMarkdown(markdown, context) {
   return out.join("\n");
 }
 
+function readmePageUrl(brick) {
+  const source = sourceFor(brick);
+  return `${source.url.replace(/\/$/, "")}/blob/${encodeURIComponent(source.ref)}/${brick.readme}`;
+}
+
 function detailMarkup(brick) {
   const capabilities = brick.capabilities ?? {};
   const capItems = CAPABILITY_KEYS.map((key) => {
     const on = capabilities[key] === true;
-    return `<li class="${on ? "cap-on" : "cap-off"}">${escapeHtml(key)}: ${on ? "yes" : "no"}</li>`;
+    return `<span class="tag ${on ? "tag-cap" : "tag-cap-off"}" title="${
+      on ? "Declared true in brick.json" : "Not declared in brick.json"
+    }">${escapeHtml(key)}</span>`;
   }).join("");
-  const failures =
-    (brick.failure_modes ?? []).length > 0
-      ? `<ul class="failure-list">${brick.failure_modes.map((mode) => `<li>${escapeHtml(mode)}</li>`).join("")}</ul>`
+  const failures = brick.failure_modes ?? [];
+  const failuresMarkup =
+    failures.length > 0
+      ? `<ul class="failure-list">${failures.map((mode) => `<li>${escapeHtml(mode)}</li>`).join("")}</ul>`
       : '<p class="readme-status">None declared.</p>';
 
   const metaRows = [
@@ -419,7 +429,15 @@ function detailMarkup(brick) {
   ];
 
   return `
-    <p class="detail-desc">${escapeHtml(brick.when_to_use ?? "")}</p>
+    <section class="detail-section">
+      <h3>When to use</h3>
+      <p class="detail-desc">${escapeHtml(brick.when_to_use ?? "")}</p>
+    </section>
+
+    <section class="detail-section">
+      <h3>Capabilities</h3>
+      <div class="cap-chips">${capItems}</div>
+    </section>
 
     <section class="detail-section">
       <h3>Manifest</h3>
@@ -429,13 +447,8 @@ function detailMarkup(brick) {
     </section>
 
     <section class="detail-section">
-      <h3>Capabilities</h3>
-      <ul class="cap-list">${capItems}</ul>
-    </section>
-
-    <section class="detail-section">
-      <h3>Failure modes</h3>
-      ${failures}
+      <h3>Failure modes${failures.length > 0 ? ` (${failures.length})` : ""}</h3>
+      ${failuresMarkup}
     </section>
 
     <section class="detail-section">
@@ -443,6 +456,7 @@ function detailMarkup(brick) {
       <div class="detail-links">
         <a class="detail-link" href="${escapeHtml(sourceUrl(brick))}" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
         <a class="detail-link" href="${escapeHtml(manifestUrl(brick))}" target="_blank" rel="noopener noreferrer">brick.json</a>
+        <a class="detail-link" href="${escapeHtml(readmePageUrl(brick))}" target="_blank" rel="noopener noreferrer">README.md</a>
       </div>
     </section>
 
@@ -483,6 +497,9 @@ function openDrawer(brick, trigger) {
   state.lastTrigger = trigger ?? null;
   els.drawerRepo.textContent = brick.repo;
   els.drawerTitle.textContent = brick.name;
+  els.drawerBadges.innerHTML = [brick.language, brick.kind, `spec ${brick.spec}`, brick.concurrency]
+    .map((value) => `<span class="tag">${escapeHtml(value)}</span>`)
+    .join("");
   els.drawerBody.innerHTML = detailMarkup(brick);
   els.drawerBody.scrollTop = 0;
   els.drawer.hidden = false;
