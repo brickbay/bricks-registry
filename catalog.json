@@ -53,37 +53,6 @@
       ]
     },
     {
-      "id": "bricks-go/config",
-      "repo": "bricks-go",
-      "path": "pkg/config",
-      "manifest": "pkg/config/brick.json",
-      "readme": "pkg/config/README.md",
-      "name": "config",
-      "type": "brick",
-      "language": "go",
-      "kind": "linked",
-      "port": null,
-      "concurrency": "safe",
-      "capabilities": {
-        "offline": true,
-        "network": false,
-        "durable": false,
-        "single-writer": false,
-        "needs-admin": false
-      },
-      "module": "github.com/brickbay/bricks-go",
-      "package": "github.com/brickbay/bricks-go/pkg/config",
-      "spec": "1.x",
-      "when_to_use": "Apps that merge flags, environment variables, config files, and defaults with deterministic precedence, need to know which layer supplied a value, and want typed accessors without a config framework.",
-      "failure_modes": [
-        "missing keys return an error wrapping ErrMissing, with message config: missing key \"\u003ckey\u003e\"",
-        "invalid typed values return an error naming the key and raw value, such as config: key \"port\": invalid int \"abc\"",
-        "malformed JSON and env files return parse errors that name the format, and the line or key when one applies",
-        "a layer with an empty name is an app wiring error and panics in New",
-        "unreadable files return an error naming the path"
-      ]
-    },
-    {
       "id": "bricks-html/accordion",
       "repo": "bricks-html",
       "path": "bricks/accordion",
