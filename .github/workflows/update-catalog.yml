@@ -1,0 +1,38 @@
+name: Update catalog
+
+on:
+  schedule:
+    - cron: "0 6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-catalog
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out bricks-registry
+        uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache: true
+      - name: Regenerate catalog from source repos
+        run: go run ./cmd/generate --remote
+      - name: Commit catalog changes
+        run: |
+          if git diff --quiet -- catalog.json; then
+            echo "catalog.json is up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add catalog.json
+          git commit -m "Update catalog from source repos"
+          git pull --rebase
+          git push

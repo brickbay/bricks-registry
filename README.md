@@ -44,6 +44,8 @@ Generation scans each source repo for `brick.json` files (skipping `.git`, `node
 
 [`.github/workflows/ci.yml`](.github/workflows/ci.yml) checks out this repo plus `bricks-spec`, `bricks-go`, `bricks-html`, `bricks-js`, and `bricks-react` at `main` as sibling directories, runs the tests, and fails if `catalog.json` differs from a fresh generation. A weekly schedule catches upstream brick changes that were not yet cataloged.
 
+[`.github/workflows/update-catalog.yml`](.github/workflows/update-catalog.yml) runs daily (and on demand): it clones each configured repo at its `ref`, regenerates `catalog.json`, and commits and pushes the change as `github-actions[bot]` when the catalog differs. The workflow needs write access to `main` (no branch-protection rule blocking the bot).
+
 ## Adding a source repo
 
 1. Add `{ "name", "url", "ref" }` to `registry.config.json`.
