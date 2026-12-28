@@ -121,6 +121,42 @@
       ]
     },
     {
+      "id": "bricks-go/log",
+      "repo": "bricks-go",
+      "path": "pkg/log",
+      "manifest": "pkg/log/brick.json",
+      "readme": "pkg/log/README.md",
+      "name": "log",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/log",
+      "spec": "1.x",
+      "when_to_use": "Apps that want leveled, structured logs with deterministic text or JSON output, typed fields in a fixed order, child loggers with bound fields, an injectable clock and writer for testable output, and a visible record of the first write failure, without a logging framework or global logger.",
+      "failure_modes": [
+        "ParseLevel and ParseFormat return an error naming the input for any text outside their declared names",
+        "New panics naming the invalid value when Options.Level is outside Debug..Error or Options.Format is outside Text..JSON, before anything is written",
+        "a field with an empty key is omitted from the record, and the record is still emitted",
+        "the first write failure, or a short write that reports no error, is recorded as the logger's output failure; Err reports it, later records are still attempted, and no write is retried",
+        "a child logger derived with With keeps its own output failure record instead of sharing the receiver's",
+        "a level outside Debug..Error passed to Log is filtered numerically and rendered as Level(\u003cinteger\u003e) instead of panicking",
+        "a float value that is NaN or infinite renders as NaN, +Inf, or -Inf in text and as null in JSON",
+        "ill-formed Unicode in a string value is replaced with U+FFFD in JSON output",
+        "a nested value without a JSON representation falls back to its printed text quoted as a JSON string",
+        "a nil Options.Output writes to os.Stderr and a nil Options.Clock reads the system clock"
+      ]
+    },
+    {
       "id": "bricks-html/accordion",
       "repo": "bricks-html",
       "path": "bricks/accordion",
