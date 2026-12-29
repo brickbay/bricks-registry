@@ -57,6 +57,42 @@
       ]
     },
     {
+      "id": "bricks-go/cache",
+      "repo": "bricks-go",
+      "path": "pkg/cache",
+      "manifest": "pkg/cache/brick.json",
+      "readme": "pkg/cache/README.md",
+      "name": "cache",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/cache",
+      "spec": "1.x",
+      "when_to_use": "Apps that need a small in-memory string cache with validated policy defaults, optional fixed TTL and capacity, lazy expiry from an injectable clock, least-recently-used eviction, expired-entry cleanup before eviction, and concurrency-safe state without a framework or global state.",
+      "failure_modes": [
+        "an invalid policy returns an error wrapping ErrInvalidPolicy that names the field and rule before any clock call; fields are checked in order capacity, ttl",
+        "a zero Policy is valid: capacity 0 is unbounded, ttl 0 means entries never expire, and a nil Clock uses the system clock",
+        "New returns an empty cache without calling the clock, and caches constructed from one Policy value share no state",
+        "operations with ttl 0 never consult the clock; Set and Len with positive ttl consult it once, and Get or Delete consult it once only when the key is present and never when the key is absent",
+        "an entry is expired when the observed time is at or after the stored expiry time; Get and Delete remove expired entries and report a miss, and Len removes every expired entry before counting",
+        "Set replaces an existing entry, refreshes its expiry when ttl is positive, and marks it most recently used without evicting anything",
+        "Set inserting a new key while capacity is positive and full removes all expired entries with the observed time first, then evicts the least recently used entry only if the cache is still full, and never evicts when capacity is 0",
+        "a live Get hit marks the entry most recently used; Len does not change recency order",
+        "a panic from the clock propagates unrecovered, releases the lock, and leaves entries and recency unchanged",
+        "Get, Set, Delete, and Len are safe for concurrent calls with all mutable state guarded by one lock"
+      ]
+    },
+    {
       "id": "bricks-go/cfg",
       "repo": "bricks-go",
       "path": "pkg/cfg",
@@ -91,6 +127,44 @@
       ]
     },
     {
+      "id": "bricks-go/circuit",
+      "repo": "bricks-go",
+      "path": "pkg/circuit",
+      "manifest": "pkg/circuit/brick.json",
+      "readme": "pkg/circuit/README.md",
+      "name": "circuit",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/circuit",
+      "spec": "1.x",
+      "when_to_use": "Apps that need a small circuit breaker around a failing operation: validated policy with zero-value defaults, closed, open, and half-open states, one half-open probe at a time, an injectable clock for deterministic cooldowns, an open error distinct from operation failures, and concurrency-safe state without a framework or global state.",
+      "failure_modes": [
+        "an invalid policy returns an error wrapping ErrInvalidPolicy that names the field and rule before any state change or clock call; fields are checked in order failure_threshold, success_threshold, open_timeout",
+        "a zero Policy is valid: the failure threshold and success threshold are 1, open_timeout 0 admits a probe as soon as the breaker is open, and a nil Clock uses the system clock",
+        "a nil operation panics naming operation before any lock, clock, state change, or operation call",
+        "closed calls are admitted without a limit and run without holding the breaker lock; a success resets the consecutive failure count, and reaching the failure threshold opens the breaker with a clock timestamp and resets both counters",
+        "the outcome of a call admitted while closed is ignored when the breaker is no longer closed by the time the outcome is recorded",
+        "a call while open before opened_at plus open_timeout returns ErrOpen without calling operation; the first call at or after that threshold moves to half-open and is admitted as the only probe",
+        "a call while half-open with a probe in flight returns ErrOpen without calling operation",
+        "a probe success below the success threshold stays half-open and releases the probe slot; reaching the success threshold closes the breaker and resets both counters; a probe failure reopens it with a new timestamp and resets the probe count and slot",
+        "operation failures are returned unchanged and are distinguishable from ErrOpen and ErrInvalidPolicy",
+        "a panic from operation or the clock propagates unrecovered; a panicking half-open probe releases its slot and leaves the state unchanged",
+        "the clock is consulted only while open to test the cooldown and when a failure opens the breaker to timestamp it; State never consults the clock or advances a cooldown",
+        "Do and State are safe for concurrent calls with all mutable state guarded by one lock"
+      ]
+    },
+    {
       "id": "bricks-go/cli",
       "repo": "bricks-go",
       "path": "pkg/cli",
@@ -118,6 +192,45 @@
         "runtime errors from the app handler print the error and exit with the error code",
         "invalid app wiring anywhere in the command tree (including a mismatched or rejecting validator default) is reported with the command path before parsing and exits with the error code",
         "completion script generation returns an error for an unknown shell or when App.Completion is false; completion requests report an invalid app tree before resolving candidates"
+      ]
+    },
+    {
+      "id": "bricks-go/health",
+      "repo": "bricks-go",
+      "path": "pkg/health",
+      "manifest": "pkg/health/brick.json",
+      "readme": "pkg/health/README.md",
+      "name": "health",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/health",
+      "spec": "1.x",
+      "when_to_use": "Apps that need readiness or liveness probes over named checks with an aggregate status, an optional per-check timeout bounded by an injectable clock, an optional cached report from an injectable clock, registration that clears stale reports, and concurrency-safe state without a framework or global state.",
+      "failure_modes": [
+        "an invalid policy returns an error wrapping ErrInvalidPolicy that names the field and rule before any clock call; fields are checked in order timeout, ttl",
+        "a zero Policy is valid: timeout 0 means no per-check timeout, ttl 0 means reports are never cached, and a nil Clock uses the system clock",
+        "New returns an empty registry without calling the clock, and registries constructed from one Policy value share no state",
+        "Register rejects an empty name, a nil check, and a duplicate name with an error wrapping ErrInvalidCheck that names the input and rule, in that order, and changes nothing on rejection",
+        "a successful Register appends the check in registration order and clears any cached report so the next check reruns",
+        "a nil context panics naming context before any clock call",
+        "with positive ttl the clock current time is observed once per Check call; a cached report whose expiry is after that observation is returned as a copy without running checks, and a fresh probe result is cached with expiry at the observed start time plus ttl regardless of status",
+        "a check whose context is already done is not invoked and records the context error without creating a timer",
+        "with positive timeout each started check gets exactly one clock timer and a cancelable derived context; the first of checker result, timer firing, or parent cancellation wins, and a timed-out checker is not waited for",
+        "a timed-out result wraps ErrTimeout and names the timeout, and a parent-canceled result carries the context error",
+        "a checker panic is recovered and reported as an unhealthy result wrapping ErrPanic that names the check and panic value, and never propagates",
+        "a panic from the clock propagates unrecovered and leaves checks and any cached report unchanged",
+        "Check is safe for concurrent register and check calls with checks, generation, and cached report guarded by one lock; checkers run without the lock so concurrent uncached probes may run checkers concurrently, and a probe stores its result only when no successful register happened since its snapshot"
       ]
     },
     {
@@ -154,6 +267,114 @@
         "ill-formed Unicode in a string value is replaced with U+FFFD in JSON output",
         "a nested value without a JSON representation falls back to its printed text quoted as a JSON string",
         "a nil Options.Output writes to os.Stderr and a nil Options.Clock reads the system clock"
+      ]
+    },
+    {
+      "id": "bricks-go/metric",
+      "repo": "bricks-go",
+      "path": "pkg/metric",
+      "manifest": "pkg/metric/brick.json",
+      "readme": "pkg/metric/README.md",
+      "name": "metric",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/metric",
+      "spec": "1.x",
+      "when_to_use": "Apps that need a small in-memory metric registry that takes metric attributes on each recording call for named counters and gauges, optional labels, deterministic sorted snapshots, and concurrency-safe state without configuration, a framework, exporter, or global state.",
+      "failure_modes": [
+        "New returns an empty registry taking no configuration, clock, callback, or external dependency, and registries created by separate calls share no state",
+        "Add checks inputs in order name, labels, delta: it rejects an empty name, an empty label name, duplicate label names, and delta at or below 0 with an error wrapping ErrInvalidMetric naming the field and rule, and changes nothing on rejection",
+        "Set checks inputs in order name, labels: it rejects an empty name, an empty label name, and duplicate label names with an error wrapping ErrInvalidMetric naming the field and rule, and changes nothing on rejection",
+        "the first successful recording under a name establishes its kind and sorted label-name schema; labels may be passed in any order and are stored sorted by name",
+        "Add rejects a name stored as a Gauge with field kind and rule must be counter; Set rejects a name stored as a Counter with field kind and rule must be gauge; both check kind before labels",
+        "Add and Set reject a label-name set that differs from the stored schema with field labels and rule must match the metric label names",
+        "Add rejects an addition whose result would exceed the signed 64-bit maximum with field delta and rule would overflow, leaving the value unchanged; Set accepts any signed 64-bit value",
+        "Snapshot does not mutate registry state and returns samples sorted ascending by metric name, then by label values in the metric's sorted label-name order, with labels sorted by name and fresh slices that share no backing array with registry state or later snapshots",
+        "Add, Set, and Snapshot are safe for concurrent calls with all mutable state guarded by one lock; concurrent counter additions are not lost, gauge sets have one winning value, conflicting first recordings establish one kind and schema, and snapshots observe a consistent state"
+      ]
+    },
+    {
+      "id": "bricks-go/ratelimit",
+      "repo": "bricks-go",
+      "path": "pkg/ratelimit",
+      "manifest": "pkg/ratelimit/brick.json",
+      "readme": "pkg/ratelimit/README.md",
+      "name": "ratelimit",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/ratelimit",
+      "spec": "1.x",
+      "when_to_use": "Apps that need a small token bucket rate limiter: validated policy with zero-value defaults, a bucket that starts full and refills in batches of limit tokens per interval capped at burst, a non-blocking allow check, a context-aware wait with an injectable wait callback, an injectable clock for deterministic refills, and concurrency-safe state without a framework or global state.",
+      "failure_modes": [
+        "an invalid policy returns an error wrapping ErrInvalidPolicy that names the field and rule before any clock or wait call; fields are checked in order limit, interval, burst",
+        "a zero Policy is valid: limit 1, interval 1 second, burst equal to the effective limit, a nil Clock uses the system clock, and a nil Wait uses a context-aware timer",
+        "New returns a limiter with a full bucket at the effective burst and no refill anchor set, without calling the clock or wait callback",
+        "Allow consults the clock once, refills from the elapsed time, and consumes one token and returns true when available, or returns false without consuming",
+        "refill anchors on the first call, ignores zero or negative elapsed time without moving the anchor backward, discards elapsed time while the bucket is full, carries fractional progress across intervals, caps tokens at burst, and resets progress to 0 when the bucket reaches burst",
+        "Wait returns the context cancellation error without consulting the clock, consuming a token, or calling wait when ctx is already canceled, and panics naming ctx when ctx is nil",
+        "Wait consumes an available token without calling wait, or calls wait once per loop iteration with the positive delay to the next refill batch",
+        "Wait returns a non-nil wait result unchanged and consumes no token, and returns the context error without consuming a token when ctx is observed canceled after wait returns",
+        "Wait releases the lock while wait runs, so wait may call Allow or Wait on the same limiter",
+        "a panic raised by the clock or wait propagates to the caller unrecovered",
+        "Allow and Wait are safe for concurrent calls when the clock and wait callbacks are safe; concurrent Wait calls may invoke wait concurrently"
+      ]
+    },
+    {
+      "id": "bricks-go/retry",
+      "repo": "bricks-go",
+      "path": "pkg/retry",
+      "manifest": "pkg/retry/brick.json",
+      "readme": "pkg/retry/README.md",
+      "name": "retry",
+      "type": "brick",
+      "language": "go",
+      "kind": "linked",
+      "port": null,
+      "concurrency": "safe",
+      "capabilities": {
+        "offline": true,
+        "network": false,
+        "durable": false,
+        "single-writer": false,
+        "needs-admin": false
+      },
+      "module": "github.com/brickbay/bricks-go",
+      "package": "github.com/brickbay/bricks-go/pkg/retry",
+      "spec": "1.x",
+      "when_to_use": "Apps that need bounded retries of a failing operation with validated exponential backoff, an optional delay cap, proportional jitter from an injectable sample source, a context-aware wait callback, and an optional predicate for final failures, without a retry framework or global state.",
+      "failure_modes": [
+        "an invalid policy returns an error wrapping ErrInvalidPolicy that names the field and rule before attempt, Wait, or Rand runs; fields are checked in order max_attempts, initial, max, multiplier, jitter",
+        "a zero Policy is valid and performs one attempt with no wait: zero max_attempts means 1, zero multiplier means no growth, zero initial skips Wait and Rand, zero max is uncapped, and zero jitter means no jitter",
+        "a nil attempt panics naming attempt before any validation, Wait, or Rand call",
+        "a failure whose Retryable predicate returns false ends the run after that attempt and returns the failure unchanged, including on the final permitted attempt",
+        "a failure on the final permitted attempt returns an error that names the attempt count as retry: \u003cn\u003e attempts: \u003cfailure\u003e and wraps the last failure so identity checks still find it",
+        "a context already canceled before the first attempt returns the context error and never calls attempt, Wait, or Rand",
+        "cancellation after an observed attempt failure or during the wait stops retrying and returns the last attempt failure unchanged; a non-nil Wait result stops retrying the same way",
+        "a raw delay of 0 or jitter of 0 skips Rand and the wait, and a jittered wait of 0 still takes one Rand sample but skips Wait",
+        "raw delays truncate to whole nanoseconds after each multiplication, cap at max when set, and saturate at the largest representable duration instead of overflowing",
+        "a panic raised by attempt, Retryable, Wait, or Rand propagates to the caller unrecovered"
       ]
     },
     {
